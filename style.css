@@ -174,13 +174,31 @@ body {
   gap: 32px;
 }
 
+/* Graella de dues columnes per al contingut: les seccions
+   curtes queden una al costat de l'altra i tenen la mateixa alçada. */
 .content {
-  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  align-items: stretch;
   min-width: 0;
 }
 
-section,
-.sidebar {
+.content > section {
+  margin-bottom: 0;
+}
+
+
+.content > #introduccio,
+.content > #missio,
+.content > #personatges,
+.content > #cronologia,
+.content > #taula-risc,
+.content > #credits {
+  grid-column: 1 / -1;
+}
+
+section {
   background-color: var(--fons-targeta);
   border: 1px solid rgba(212, 175, 55, 0.45);
   border-radius: 10px;
@@ -190,11 +208,16 @@ section,
 }
 
 .sidebar {
+  background-color: var(--fons-targeta);
+  border: 1px solid var(--color-daurat-principal);
+  border-radius: 10px;
+  padding: 28px;
+  margin-bottom: 28px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.75);
   width: 300px;
   flex-shrink: 0;
   position: sticky;
   top: 24px;
-  border-color: var(--color-daurat-principal);
 }
 
 /*Tipografies del contingut*/
@@ -274,11 +297,13 @@ abbr {
 
 table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   margin-top: 16px;
   font-size: 0.95rem;
-  overflow: hidden;
+  border: 1px solid rgba(212, 175, 55, 0.3);
   border-radius: 8px;
+  overflow: hidden;
 }
 
 caption {
@@ -325,25 +350,25 @@ tbody tr:hover {
 /* Miniatura dels personatges*/
 
 #personatges tbody td:first-child {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   font-weight: bold;
   color: var(--daurat-brillant);
 }
 
+
 #personatges tbody td:first-child::before {
   content: "";
-  display: inline-block;
+  float: left;
   width: 48px;
   height: 48px;
+  margin: 0 12px 4px 0;
   border-radius: 50%;
   border: 2px solid var(--color-daurat-principal);
   background-size: cover;
   background-position: center top;
-  flex-shrink: 0;
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.8);
 }
+
+
 
 #personatges tbody tr:nth-child(1) td:first-child::before {
   background-image: url('img/Rita-electricista.jpeg');
@@ -498,9 +523,36 @@ address {
 
 /* Responsive: Ajusta la mida a pantalles */
 
+/*  Responsive per mòbils fins a 860 px  */
 @media (max-width: 860px) {
+  body {
+    overflow-wrap: break-word;
+  }
+
+  .site-header {
+    padding: 56px 16px 40px;
+  }
+
+  .main-nav ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr));
+    gap: 8px;
+  }
+
+ 
+  .main-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-align: center;
+  }
+
   .layout {
     flex-direction: column;
+    gap: 20px;
+    margin: 28px auto;
+    padding: 0 16px;
   }
 
   .sidebar {
@@ -508,8 +560,224 @@ address {
     position: static;
   }
 
+  .content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .content > section,
+  .sidebar {
+    padding: 22px 20px;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
   table {
+    table-layout: fixed;
+    font-size: 0.9rem;
+  }
+
+  th,
+  td {
+    padding: 10px 10px;
+    overflow-wrap: anywhere;
+  }
+}
+
+/*  Responsive per mobils fins a 640 px */
+@media (max-width: 640px) {
+  
+  body {
+    background-attachment: scroll;
+  }
+
+  .site-header {
+    padding: 44px 16px 32px;
+  }
+
+  .site-header h1 {
+    letter-spacing: 2px;
+  }
+
+  .tagline {
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  .main-nav ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-nav a {
+    font-size: 0.85rem;
+    padding: 10px 8px;
+  }
+
+  .content > section,
+  .sidebar {
+    padding: 18px 16px;
+  }
+
+  #inventari > ul > li {
+    padding-left: 64px;
+  }
+
+  #inventari > ul > li::before {
+    left: 10px;
+    top: 12px;
+    width: 42px;
+    height: 42px;
+  }
+
+  code {
+    overflow-wrap: anywhere;
+  }
+
+
+  table,
+  caption,
+  thead,
+  tbody,
+  tr,
+  th,
+  td {
     display: block;
-    overflow-x: auto;
+    width: 100%;
+  }
+
+  table {
+    margin-top: 12px;
+    border: 0;
+    border-radius: 0;
+    background: none;
+  }
+
+  caption {
+    margin-bottom: 8px;
+  }
+
+ 
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  tbody tr,
+  tbody tr:nth-child(even) {
+    margin-bottom: 14px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 8px;
+    background-color: rgba(7, 11, 20, 0.6);
+  }
+
+  
+  th,
+  td {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 10px;
+    align-items: center;
+    padding: 9px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+  }
+
+  tbody tr td:last-child {
+    border-bottom: 0;
+  }
+
+  
+  #personatges tbody td:not(:first-child)::before,
+  #taula-risc tbody td::before {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-daurat-principal);
+  }
+
+  #personatges tbody td:nth-child(2)::before { content: "Classe"; }
+  #personatges tbody td:nth-child(3)::before { content: "Habilitat"; }
+  #personatges tbody td:nth-child(4)::before { content: "Estat"; }
+  #personatges tbody td:nth-child(5)::before { content: "PV"; }
+
+  #taula-risc tbody td:nth-child(2)::before { content: "Dau 1-2"; }
+  #taula-risc tbody td:nth-child(3)::before { content: "Dau 3-4"; }
+  #taula-risc tbody td:nth-child(4)::before { content: "Dau 5"; }
+  #taula-risc tbody td:nth-child(5)::before { content: "Dau 6"; }
+
+  
+  #personatges tbody td:first-child {
+    display: flow-root;
+    font-size: 1.05rem;
+    font-weight: bold;
+  }
+
+  #personatges tbody td:first-child::before {
+    float: left;
+    width: 44px;
+    height: 44px;
+    margin: 0 12px 0 0;
+  }
+
+  #personatges tbody td:nth-child(5) {
+    text-align: left;
+  }
+
+  #taula-risc tbody th[scope="row"] {
+    display: block;
+    padding: 10px 12px;
+    background-color: rgba(184, 51, 51, 0.15);
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    color: var(--daurat-brillant);
+  }
+}
+
+/* Responsive per mòbils petits fins a 380px */
+@media (max-width: 380px) {
+  .site-header h1 {
+    font-size: 2.1rem;
+    letter-spacing: 1px;
+  }
+
+  .layout {
+    padding: 0 12px;
+  }
+
+  .content > section,
+  .sidebar {
+    padding: 16px 14px;
+  }
+
+  #personatges tbody td:first-child::before {
+    width: 40px;
+    height: 40px;
+  }
+
+  .main-nav a {
+    font-size: 0.8rem;
+  }
+}
+
+/* Moviment reduït: desactiva animacions i transicions
+   per a les persones que ho tenen activat al sistema operatiu. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
