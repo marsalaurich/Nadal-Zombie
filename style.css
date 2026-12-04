@@ -1,3 +1,4 @@
+/* 1. Tipografia */
 @font-face {
   font-family: 'Cinzel Decorative';
   src: url('CinzelDecorative-Regular.ttf') format('truetype');
@@ -19,6 +20,9 @@
   font-style: normal;
 }
 
+/* 2. Variables */
+
+
 :root {
   --fons-fosc: #070b14;
   --fons-targeta: rgba(15, 23, 42, 0.88);
@@ -30,6 +34,8 @@
   --text-secundari: #94a3b8;
 }
 
+/* Transició d'entrada del titol*/
+
 @keyframes entradaTitol {
   from {
     opacity: 0;
@@ -40,6 +46,8 @@
     transform: translateY(0);
   }
 }
+
+/*estructura general de la web*/
 
 * {
   box-sizing: border-box;
@@ -65,6 +73,8 @@ body {
   background-attachment: fixed;
 }
 
+/* Salt de pàgina*/
+
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -79,6 +89,7 @@ body {
   font-weight: bold;
 }
 
+/* capçalera */
 .site-header {
   position: relative;
   text-align: center;
@@ -110,7 +121,7 @@ body {
   text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95);
   transition: transform 0.3s ease, color 0.3s ease;
 }
-
+/* Efecte en passar el ratolí per sobre augmenta el tamany*/
 .site-header h1:hover .mark {
   transform: scale(1.04);
   color: #ff6b6b;
@@ -123,7 +134,7 @@ body {
   margin-bottom: 32px;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
 }
-
+/* Navegació de la pàgina*/
 .main-nav ul {
   list-style: none;
   display: flex;
@@ -153,7 +164,7 @@ body {
   color: var(--fons-fosc);
   transform: translateY(-2px);
 }
-
+/* contingut principal i barra lateral*/
 .layout {
   max-width: 1200px;
   margin: 40px auto;
@@ -185,6 +196,8 @@ section,
   top: 24px;
   border-color: var(--color-daurat-principal);
 }
+
+/*Tipografies del contingut*/
 
 h2 {
   font-family: 'Cinzel Decorative', Georgia, serif;
@@ -238,6 +251,8 @@ abbr {
   cursor: help;
 }
 
+/* Llistes*/
+
 .content ul,
 .content ol,
 .sidebar ul {
@@ -254,6 +269,8 @@ abbr {
   color: var(--color-daurat-principal);
   font-weight: bold;
 }
+
+/* Taules*/
 
 table {
   width: 100%;
@@ -305,6 +322,8 @@ tbody tr:hover {
   background-color: rgba(184, 51, 51, 0.22);
 }
 
+/* Miniatura dels personatges*/
+
 #personatges tbody td:first-child {
   display: flex;
   align-items: center;
@@ -341,6 +360,8 @@ tbody tr:hover {
 #personatges tbody tr:nth-child(4) td:first-child::before {
   background-image: url('img/Abel.jpeg');
 }
+
+/* Inventari*/
 
 #inventari > ul {
   list-style: none;
@@ -386,6 +407,8 @@ tbody tr:hover {
   background-image: url('img/galetes-gengibre.jpeg');
 }
 
+/* Mapa*/
+
 figure {
   text-align: center;
   margin-top: 12px;
@@ -406,12 +429,16 @@ figcaption {
   color: var(--text-secundari);
 }
 
+/* Taula de risc*/
+
 #taula-risc {
   border-color: rgba(184, 51, 51, 0.65);
   background-image:
     linear-gradient(rgba(20, 10, 14, 0.88), rgba(15, 23, 42, 0.92)),
     url('img/bg-terror-noise.png');
 }
+
+/* Cita */
 
 blockquote {
   background-color: rgba(184, 51, 51, 0.12);
@@ -428,6 +455,8 @@ blockquote cite {
   color: var(--color-daurat-principal);
   font-style: normal;
 }
+
+/* Preguntes freqüents */
 
 details {
   background-color: rgba(7, 11, 20, 0.6);
@@ -455,6 +484,8 @@ address {
   margin-top: 8px;
 }
 
+/* Peu de pàgina*/
+
 .site-footer {
   text-align: center;
   padding: 28px 20px;
@@ -464,6 +495,8 @@ address {
   color: var(--text-secundari);
   font-size: 0.9rem;
 }
+
+/* Responsive: Ajusta la mida a pantalles */
 
 @media (max-width: 860px) {
   .layout {
